@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Page Title' }}</title>
+    <title>@yield('page-title', $title ?? 'Dashboard')</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     
     <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
@@ -21,31 +21,25 @@
                     <span data-feather="menu"></span>
                 </button>
 
-                <div class="page-header">
-                    <h1 class="h2">Dashboard</h1>
+                <div class="page-header d-flex justify-content-between align-items-center">
+                    <h1 class="h2">@yield('page-title', 'Dashboard')</h1>
                     
                     @auth
                     <div class="user-profile dropdown">
                         <a class="dropdown-toggle" href="#" id="profileDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="user-name">Selamat Datang, {{ Auth::user()->name }}</span>
+                            <span class="user-name">Halo, {{ Auth::user()->name }}</span>
                             <span data-feather="user"></span>
                             <span data-feather="chevron-down" style="width:20px; height:20px; margin-left:5px;"></span>
                         </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="profileDropdown">
-                            <a class="dropdown-item" href="#">
-                                <span data-feather="user" class="mr-2"></span> Profile
-                            </a>
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <a class="dropdown-item" href="#"><span data-feather="user"></span> Profil</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item text-danger" href="{{ route('logout') }}">
-                                <span data-feather="log-out" class="mr-2"></span> Logout
-                            </a>
+                            <a class="dropdown-item text-danger" href="{{ route('logout') }}"><span data-feather="log-out"></span> Logout</a>
                         </div>
                     </div>
                     @endauth
-
                 </div>
-                
-                {{ $slot }}
+                @yield('content')
             </main>
         </div>
     </div>

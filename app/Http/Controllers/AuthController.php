@@ -79,6 +79,6 @@ class AuthController extends Controller
        
 
         Auth::login($user);
-        return redirect('/')->with('success', 'Akun anda berhasil dibuat dan anda telah masuk.');
+        return redirect('admin.dashboard')->with('success', 'Akun anda berhasil dibuat dan anda telah masuk.');
     }
 }

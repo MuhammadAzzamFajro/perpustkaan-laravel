@@ -18,4 +18,10 @@ class Buku extends Model
     public function kategori():BelongsTo{
         return $this->belongsTo(Kategori::class);
     }
+
+    public function jenis()
+{
+    return $this->belongsTo(Jenis::class, 'jenis_id');
+}
+
 }
