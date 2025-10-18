@@ -1,52 +1,94 @@
-.sidebar {
-    background-color: #212529; /* Warna dasar bg-dark Bootstrap */
+.app-sidebar {
+    background-color: #212529;
     padding-top: 1rem;
-    height: 100vh; /* Tinggi penuh layar */
-    position: fixed; /* Tetap di tempat saat scroll */
+    height: 100vh;
+    position: fixed;
     top: 0;
     left: 0;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Memberi sedikit efek bayangan */
-    width: 280px;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
 }
 
-.sidebar-header {
-    padding: 0.5rem 1.5rem;
-    margin-bottom: 1rem;
+/* Header */
+.app-sidebar .sidebar-header {
+    padding: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid #343a40;
 }
 
-.sidebar-header h3 {
+.app-sidebar .sidebar-header h3 {
     color: #ffffff;
     font-weight: 600;
     margin: 0;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
 }
 
-.sidebar .nav-link {
-    color: #adb5bd; /* Warna teks abu-abu muda agar tidak terlalu mencolok */
+/* Nav link */
+.app-sidebar .nav-link {
+    color: #adb5bd;
     font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    margin-bottom: 0.25rem; /* Jarak antar item */
-    display: flex; /* Menggunakan flexbox untuk alignment ikon */
-    align-items: center;
-    transition: all 0.2s ease-in-out; /* Animasi transisi yang halus */
-    border-left: 3px solid transparent; /* Garis transparan untuk state aktif */
+    padding: 0.75rem 1rem;
+    margin: 4px 12px;
+    display: flex;
+    /* PERUBAHAN: Mengubah alignment agar lebih rapi saat teks wrap */
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: 8px;
+    transition: background-color 0.25s, color 0.25s;
 }
 
-.sidebar .nav-link .feather {
-    margin-right: 12px; /* Jarak antara ikon dan teks */
+/* TAMBAHAN: Memberi properti pada ikon agar posisinya pas dengan teks */
+.app-sidebar .nav-link .feather {
     width: 20px;
     height: 20px;
+    stroke-width: 2.2;
+    /* Menyesuaikan posisi ikon agar sejajar dengan teks baris pertama */
+    margin-top: 2px;
+    flex-shrink: 0; /* Mencegah ikon menyusut */
 }
 
-.sidebar .nav-link:hover {
-    color: #ffffff;
-    background-color: #343a40; /* Warna latar sedikit lebih terang saat hover */
-    border-left: 3px solid #0d6efd; /* Menampilkan garis biru saat hover */
+/* TAMBAHAN BARU: Mengatur agar container teks fleksibel */
+.app-sidebar .nav-link .link-text {
+    flex: 1; /* Memungkinkan teks untuk wrap tanpa merusak layout */
+    word-wrap: break-word; /* Memastikan kata yang panjang bisa dipatahkan */
 }
 
-.sidebar .nav-link.active {
+
+/* Hover & Active */
+.app-sidebar .nav-link:hover {
     color: #ffffff;
-    background-color: #0d6efd; /* Latar biru untuk menandakan halaman aktif */
+    background-color: #2c3237;
+}
+
+.app-sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: #0d6efd;
     font-weight: 600;
-    border-left: 3px solid #0d6efd; /* Garis biru yang solid */
+    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.4);
+}
+
+/* Footer */
+.app-sidebar .sidebar-footer {
+    margin-top: auto;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #343a40;
+}
+
+/* Logout */
+.app-sidebar .logout-link {
+    color: #dc3545;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    /* Mengembalikan alignment ke center khusus untuk tombol logout */
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.app-sidebar .logout-link:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #ff4d4f;
 }

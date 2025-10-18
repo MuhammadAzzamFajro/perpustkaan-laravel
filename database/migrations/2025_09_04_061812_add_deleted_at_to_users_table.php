@@ -12,15 +12,18 @@ return new class extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->softDeletes(); // ini menambahkan kolom deleted_at (nullable timestamp)
+            if (!Schema::hasColumn('users', 'deleted_at')) {
+                $table->softDeletes(); // hanya tambah kolom jika belum ada
+            }
         });
     }
 
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropSoftDeletes();
+            if (Schema::hasColumn('users', 'deleted_at')) {
+                $table->dropSoftDeletes();
+            }
         });
     }
-
 };

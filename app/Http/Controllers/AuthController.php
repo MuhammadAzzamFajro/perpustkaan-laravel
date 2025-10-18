@@ -6,79 +6,100 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Session;
 use App\Models\User;
-use function PHPUnit\Framework\returnArgument;
 
 class AuthController extends Controller
 {
-     public function proseslogin(Request $request)
-        {
-            $credentials = $request->only('name', 'password');
+    public function proseslogin(Request $request)
+    {
+        $credentials = $request->only('email', 'password');
 
-            if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
- 
-            return redirect()->intended('welcome');
+            $user = Auth::user();
+
+            // Redirect to role-specific dashboard
+            switch ($user->role) {
+                case 'guru':
+                    return redirect()->route('guru.dashboard');
+                case 'siswa':
+                    return redirect()->route('siswa.dashboard');
+                case 'perpustakawan':
+                    return redirect()->route('perpustakawan.dashboard');
+                default:
+                    return redirect()->intended('welcome');
+            }
         }
 
-            return back()->withErrors(['name' => 'Invalid credentials.']);
-        }
+        return back()->withErrors(['email' => 'Email atau password salah.']);
+
+    }
+
 
     public function showRegister()
     {
         return view('auth.register');
     }
 
-    public function index() 
+    public function index()
     {
-        $user = Auth::user();
-        return view('welcome', ['user' => $user]);
+        return view('welcome', ['user' => Auth::user()]);
     }
 
     public function login()
     {
         return view('auth.login');
+
     }
 
     public function logout(Request $request)
-        {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-            return redirect('login');
-        }
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('login');
+    }
 
+    // Register
     public function register(Request $request)
     {
-        $request->validate(['email' => [
-        'required',
-        'email',
-        'regex:/^[^@]+@[^@]+\.[^@]+$/'],
-        'password' =>'required',]);
-
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:15|unique:users',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:6|confirmed',
+            'role' => 'required|in:guru,siswa,perpustakawan,admin',
         ]);
 
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $user = User::create([
+        User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role'=>'admin'
-            
+            'role' => $request->role,
         ]);
-        return redirect('login');
 
-       
+        // Setelah register, arahkan ke login
+        return redirect()->route('login')->with('success', 'Akun anda berhasil dibuat. Silakan login.');
 
-        Auth::login($user);
-        return redirect('/')->with('success', 'Akun anda berhasil dibuat dan anda telah masuk.');
     }
+
+    public function dashboard()
+    {
+        $user = Auth::user();
+
+        switch ($user->role) {
+            case 'guru':
+                return view('auth.guru-dashboard');
+            case 'siswa':
+                return view('siswa.dashboard.index');
+            case 'perpustakawan':
+                return view('perpustakawan.dashboard.index');
+            default:
+                return view('welcome');
+        }
+    }
+
 }
