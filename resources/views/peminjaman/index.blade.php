@@ -35,20 +35,20 @@
                 <td>{{ $item->tgl_kembali }}</td>
                 <td>
                     @if($item->status == 'dikembalikan')
-                        <span class="badge bg-success">Dikembalikan.</span>
+                        <span class="badge bg-success">Dikembalikan</span>
                     @elseif($item->status == 'pending')
-                        <span class="badge bg-secondary">Pending.</span>
+                        <span class="badge bg-secondary">Pending</span>
                     @elseif($item->status == 'ditolak')
                         <span class="badge bg-danger">Ditolak!</span>
                     @else
-                        <span class="badge bg-warning text-dark">Dipinjam.</span>
+                        <span class="badge bg-warning text-dark">Dipinjam</span>
                     @endif
                 </td>
                 <td>
                     @if($item->approved)
-                        <span class="badge bg-success">Ya</span>
+                        <span class="badge bg-success">Ya!</span>
                     @else
-                        <span class="badge bg-danger">Tidak</span>
+                        <span class="badge bg-danger">Tidak!</span>
                     @endif
                 </td>
                 <td>
