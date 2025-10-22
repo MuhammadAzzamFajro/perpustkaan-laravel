@@ -46,9 +46,9 @@
                 </td>
                 <td>
                     @if($item->approved)
-                        <span class="badge bg-success">Ya!</span>
+                        <span class="badge bg-success">Ya</span>
                     @else
-                        <span class="badge bg-danger">Tidak!</span>
+                        <span class="badge bg-danger">Tidak</span>
                     @endif
                 </td>
                 <td>
