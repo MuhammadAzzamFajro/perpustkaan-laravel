@@ -39,9 +39,9 @@
                     @elseif($item->status == 'pending')
                         <span class="badge bg-secondary">Pending</span>
                     @elseif($item->status == 'ditolak')
-                        <span class="badge bg-danger">Ditolak</span>
+                        <span class="badge bg-danger">Ditolak!</span>
                     @else
-                        <span class="badge bg-warning text-dark">Dipinjam</span>
+                        <span class="badge bg-warning text-dark">Dipinjam.</span>
                     @endif
                 </td>
                 <td>
