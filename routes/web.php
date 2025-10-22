@@ -35,6 +35,7 @@ Route::middleware(['auth', 'guru'])
         // 📚 Daftar Buku Guru
         Route::get('/buku', [PeminjamanController::class, 'bukuIndex'])->name('buku.index');
         Route::get('/buku/select', [PeminjamanController::class, 'selectBuku'])->name('buku.select');
+        Route::get('/peminjaman/selectBuku', [PeminjamanController::class, 'selectBuku'])->name('peminjaman.selectBuku');
         Route::get('/peminjaman', [PeminjamanController::class, 'index'])->name('peminjaman.index');
         Route::get('/peminjaman/create', [PeminjamanController::class, 'create'])->name('peminjaman.create');
         Route::post('/peminjaman/store', [PeminjamanController::class, 'store'])->name('peminjaman.store');
@@ -54,6 +55,7 @@ Route::middleware(['auth', 'siswa'])
         // 📚 Peminjaman Siswa
         Route::get('/buku', [PeminjamanController::class, 'bukuIndex'])->name('buku.index');
         Route::get('/buku/select', [PeminjamanController::class, 'selectBuku'])->name('buku.select');
+        Route::get('/peminjaman/selectBuku', [PeminjamanController::class, 'selectBuku'])->name('peminjaman.selectBuku');
         Route::get('/peminjaman', [PeminjamanController::class, 'index'])->name('peminjaman.index');
         Route::get('/peminjaman/create', [PeminjamanController::class, 'create'])->name('peminjaman.create');
         Route::post('/peminjaman/store', [PeminjamanController::class, 'store'])->name('peminjaman.store');
@@ -74,4 +76,8 @@ Route::middleware(['auth', 'perpustakawan'])
         Route::resource('buku', BukuController::class);
         Route::resource('siswa', SiswaController::class);
         Route::resource('peminjaman', PeminjamanController::class);
+        Route::post('/peminjaman/{id}/approve', [PeminjamanController::class, 'approve'])->name('peminjaman.approve');
+        Route::post('/peminjaman/{id}/reject', [PeminjamanController::class, 'reject'])->name('peminjaman.reject');
+        Route::get('/peminjaman/{id}/perpanjang', [PeminjamanController::class, 'perpanjang'])->name('peminjaman.perpanjang');
+        Route::post('/peminjaman/{id}/perpanjang', [PeminjamanController::class, 'perpanjangStore'])->name('peminjaman.perpanjang.store');
     });

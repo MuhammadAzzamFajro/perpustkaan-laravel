@@ -110,7 +110,7 @@
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('perpustakawan.peminjaman.*') ? 'active' : '' }}" href="{{ route('perpustakawan.peminjaman.index') }}">
                         <span data-feather="shopping-cart"></span>
-                        <span class="link-text">Daftar Pinjam Buku</span>
+                        <span class="link-text">Kelola Peminjaman</span>
                     </a>
                 </li>
             @endif

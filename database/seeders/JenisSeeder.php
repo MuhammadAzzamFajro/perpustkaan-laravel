@@ -13,24 +13,21 @@ class JenisSeeder extends Seeder
      */
     public function run(): void
     {
-        Jenis::create([
-            'nama' => 'Fiksi',
-            'slug' => 'fiksi',
-        ]);
+        $jenis = [
+            ['nama' => 'Fiksi', 'slug' => 'fiksi'],
+            ['nama' => 'Novel', 'slug' => 'novel'],
+            ['nama' => 'Pendidikan', 'slug' => 'pendidikan'],
+            ['nama' => 'Sejarah', 'slug' => 'sejarah'],
+            ['nama' => 'Biografi', 'slug' => 'biografi'],
+            ['nama' => 'Sains', 'slug' => 'sains'],
+            ['nama' => 'Teknologi', 'slug' => 'teknologi'],
+            ['nama' => 'Agama', 'slug' => 'agama'],
+            
 
-        Jenis::create([
-            'nama' => 'Non-Fiksi',
-            'slug' => 'non-fiksi',
-        ]);
+        ];
 
-        Jenis::create([
-            'nama' => 'Pendidikan',
-            'slug' => 'pendidikan',
-        ]);
-
-        Jenis::create([
-            'nama' => 'Sejarah',
-            'slug' => 'sejarah',
-        ]);
+        foreach ($jenis as $j) {
+            Jenis::firstOrCreate($j);
+        }
     }
 }

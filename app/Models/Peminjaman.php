@@ -9,12 +9,15 @@ class Peminjaman extends Model
     protected $table = 'peminjaman';
 
     protected $fillable = [
+        'nama_peminjam',
         'id_user',
         'id_buku',
         'tgl_pinjam',
         'tgl_kembali',
+        'jumlah',
         'denda',
-        'status'
+        'status',
+        'approved'
     ];
 
     public function user() {

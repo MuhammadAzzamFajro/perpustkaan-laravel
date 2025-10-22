@@ -21,5 +21,8 @@ class Buku extends Model
     // Hapus 'id' dari sini. Biarkan database yang mengaturnya secara otomatis.
     protected $fillable = ['judul', 'jenis_id', 'kondisi', 'stok', 'gambar'];
 
-
+    public function jenis()
+    {
+        return $this->belongsTo(Jenis::class);
+    }
 }

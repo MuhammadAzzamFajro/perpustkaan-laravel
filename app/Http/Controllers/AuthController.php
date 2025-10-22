@@ -67,7 +67,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:15|unique:users',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:6|confirmed',
-            'role' => 'required|in:guru,siswa,perpustakawan,admin',
+            'role' => 'required|in:guru,siswa,perpustakawan',
         ]);
 
         if ($validator->fails()) {
@@ -92,7 +92,7 @@ class AuthController extends Controller
 
         switch ($user->role) {
             case 'guru':
-                return view('auth.guru-dashboard');
+                return view('guru.dashboard.index');
             case 'siswa':
                 return view('siswa.dashboard.index');
             case 'perpustakawan':
